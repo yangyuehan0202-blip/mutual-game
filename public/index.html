@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🪵 敲木鱼</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- 登录界面 -->
+  <div id="login-screen" class="screen">
+    <div class="login-card">
+      <div class="login-icon">🪵</div>
+      <h1>敲木鱼</h1>
+      <p class="login-subtitle">功德无量，福慧增长</p>
+      <div class="input-group">
+        <input
+          type="text"
+          id="username-input"
+          placeholder="输入你的法号（用户名）"
+          maxlength="20"
+          autofocus
+        />
+      </div>
+      <button id="login-btn" class="btn-primary">开始敲木鱼</button>
+    </div>
+  </div>
+
+  <!-- 游戏主界面 -->
+  <div id="game-screen" class="screen hidden">
+    <!-- 顶部信息栏 -->
+    <div class="top-bar">
+      <div class="user-info">
+        <span class="user-avatar">🧘</span>
+        <span id="display-username" class="username">用户名</span>
+      </div>
+      <div class="top-actions">
+        <button id="leaderboard-btn" class="btn-icon" title="排行榜">🏆</button>
+        <button id="logout-btn" class="btn-icon" title="退出登录">🚪</button>
+      </div>
+    </div>
+
+    <!-- 功德计数 -->
+    <div class="merit-section">
+      <div class="merit-label">功德值</div>
+      <div id="merit-count" class="merit-count">0</div>
+      <div class="merit-subtitle">南无阿弥陀佛</div>
+    </div>
+
+    <!-- 木鱼区域 -->
+    <div class="muyu-section">
+      <div id="muyu-container" class="muyu-container">
+        <!-- 木鱼本体（纯CSS绘制） -->
+        <div id="muyu" class="muyu" onclick="knockMuyu()">
+          <div class="muyu-body">
+            <div class="muyu-top"></div>
+            <div class="muyu-middle">
+              <div class="muyu-face">
+                <div class="muyu-eye left"></div>
+                <div class="muyu-eye right"></div>
+                <div class="muyu-mouth"></div>
+              </div>
+            </div>
+            <div class="muyu-bottom"></div>
+          </div>
+          <div class="muyu-stick">
+            <div class="muyu-stick-head"></div>
+            <div class="muyu-stick-body"></div>
+          </div>
+        </div>
+        <!-- 涟漪效果 -->
+        <div id="ripple-container"></div>
+        <!-- 飘字容器 -->
+        <div id="float-container"></div>
+      </div>
+      <p class="muyu-hint">点击木鱼，积累功德</p>
+    </div>
+
+    <!-- 粒子效果容器 -->
+    <div id="particles-container"></div>
+  </div>
+
+  <!-- 排行榜弹窗 -->
+  <div id="leaderboard-modal" class="modal hidden">
+    <div class="modal-overlay" onclick="closeLeaderboard()"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>🏆 功德排行榜</h2>
+        <button class="modal-close" onclick="closeLeaderboard()">✕</button>
+      </div>
+      <div id="leaderboard-list" class="leaderboard-list">
+        <div class="loading">加载中...</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
